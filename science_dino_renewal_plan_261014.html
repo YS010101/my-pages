@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[그레이트북스] 내 친구 과학공룡 개정(3판) 기획안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/variable/pretendardvariable.css">
+<style>
+:root {
+  --brand: #E41A34; --brand-dark: #791F1F; --brand-pale: #FCEBEB; --brand-mid: #F09995;
+  --blue: #378ADD; --blue-pale: #E3EEFB;
+  --green: #639922; --green-pale: #E9F2DE;
+  --pink: #D4537E; --pink-pale: #F5E9EE;
+  --amber: #C97A1E; --amber-pale: #FBEEDA;
+  --red: #C0392B; --red-pale: #FBE4E1;
+  --text: #1A1A1A; --text2: #595959; --text3: #8A8A8A;
+  --line: #EAE6E0; --page: #F7F5F2;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Pretendard Variable','Pretendard',sans-serif; background:var(--page); color:var(--text); font-size:15px; line-height:1.7; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+/* COVER: book-spine shelf in the four science-area colors used below */
+.cover { background: var(--page); border-bottom: 1px solid var(--line); padding: 64px 0 48px; }
+.cover-inner { max-width: 900px; margin: 0 auto; padding: 0 24px; display:flex; align-items:flex-end; gap:30px; }
+.spines { display:flex; align-items:flex-end; gap:5px; flex-shrink:0; }
+.spine { width:15px; border-radius:2px 2px 0 0; display:flex; justify-content:center; padding-top:10px; box-shadow: inset -2px 0 4px rgba(0,0,0,0.12); }
+.spine span { writing-mode: vertical-rl; font-size:10.5px; font-weight:700; color:rgba(255,255,255,0.92); letter-spacing:0.02em; }
+.spine.s-green { background:var(--green); height:168px; }
+.spine.s-pink { background:var(--pink); height:148px; }
+.spine.s-blue { background:var(--blue); height:178px; }
+.spine.s-amber { background:var(--amber); height:158px; }
+.cover-text { flex:1; padding-bottom:6px; }
+.cover-text .eyebrow { font-size:13px; color:var(--brand); font-weight:700; margin-bottom:10px; }
+.cover-text h1 { font-size:30px; font-weight:800; color:var(--text); line-height:1.4; margin-bottom:10px; }
+.cover-text .subtitle { font-size:14px; color:var(--text2); margin-bottom:24px; }
+.cover-meta-line { font-size:13px; color:var(--text3); padding-top:16px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 26px; }
+.cover-meta-line b { color:var(--text2); font-weight:600; }
+@media (max-width: 560px) {
+  .cover-inner { flex-direction:column; align-items:flex-start; gap:20px; }
+  .spines { display:none; }
+}
+
+/* TOC */
+.toc { background:#fff; padding:26px 0; border-bottom:1px solid var(--line); }
+.toc h2 { font-size:12.5px; font-weight:700; color:var(--text3); letter-spacing:0.06em; margin-bottom:14px; text-transform:uppercase; }
+.toc-grid { display:grid; grid-template-columns: repeat(5,1fr); gap:8px; }
+.toc-item { display:flex; align-items:center; gap:7px; text-decoration:none; padding:9px 10px; border-radius:8px; background:var(--page); font-size:12.5px; color:var(--text2); font-weight:500; }
+.toc-num { width:18px; height:18px; border-radius:50%; background:var(--brand); color:#fff; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+/* SECTIONS */
+section { padding: 44px 0; scroll-margin-top: 10px; }
+section.alt { background:#fff; }
+h2.section-title { font-size:21px; font-weight:800; color:var(--text); margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+h2.section-title .num { color:var(--brand); }
+.section-sub { font-size:13.5px; color:var(--text3); margin-bottom:24px; }
+.sub-title { font-size:15px; font-weight:800; color:var(--brand-dark); margin:30px 0 12px; }
+.sub-title:first-of-type { margin-top:0; }
+.note { font-size:12px; color:var(--text3); margin-top:8px; }
+
+.lead-list { list-style:none; }
+.lead-list li { position:relative; padding-left:20px; margin-bottom:10px; font-size:14.5px; color:var(--text2); line-height:1.75; }
+.lead-list li::before { content:'—'; position:absolute; left:0; color:var(--brand-mid); font-weight:700; }
+.lead-list b, .tbl b, .pillar p b { color:var(--text); }
+
+/* two/three/four column boxes */
+.grid-2 { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; }
+.grid-3 { display:grid; grid-template-columns: repeat(3,1fr); gap:12px; }
+.grid-4 { display:grid; grid-template-columns: repeat(4,1fr); gap:12px; }
+.box { background:var(--page); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+section.alt .box { background:var(--page); }
+section:not(.alt) .box { background:#fff; }
+.box .cat { font-size:12px; font-weight:700; color:var(--brand); margin-bottom:8px; }
+.box p, .box li { font-size:13.5px; color:var(--text2); }
+.box ul { list-style:none; }
+.box ul li { position:relative; padding-left:12px; margin-bottom:5px; }
+.box ul li::before { content:'·'; position:absolute; left:0; color:var(--brand-mid); font-weight:800; }
+
+/* principle pills */
+.principle-list { display:flex; flex-direction:column; gap:10px; }
+.principle-item { display:flex; gap:12px; align-items:flex-start; background:var(--page); border-radius:10px; padding:13px 16px; }
+.principle-item .n { flex-shrink:0; width:22px; height:22px; border-radius:50%; background:var(--brand); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.principle-item p { font-size:14px; color:var(--text2); }
+.principle-item p b { color:var(--text); }
+
+/* conclusion bar */
+.conclusion { background:var(--brand-dark); border-radius:10px; padding:14px 16px; display:flex; align-items:center; gap:12px; margin-top:18px; }
+.conclusion-mark { flex-shrink:0; font-size:11px; font-weight:800; color:#fff; background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:6px; }
+.conclusion p { font-size:13.5px; color:#fff; font-weight:600; line-height:1.6; }
+
+/* pillars */
+.pillar { border-radius:12px; padding:18px; border-top:4px solid; background:#fff; border-left:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+.pillar.p-green { border-top-color:var(--green); }
+.pillar.p-blue { border-top-color:var(--blue); }
+.pillar.p-amber { border-top-color:var(--amber); }
+.pillar h4 { font-size:15px; font-weight:800; margin-bottom:8px; }
+.pillar p { font-size:13.5px; color:var(--text2); }
+
+/* chips */
+.chip { display:inline-block; font-size:11px; font-weight:700; padding:3px 10px; border-radius:12px; white-space:nowrap; }
+.chip-blue { background:var(--blue-pale); color:var(--blue); }
+.chip-green { background:var(--green-pale); color:var(--green); }
+.chip-pink { background:var(--pink-pale); color:var(--pink); }
+.chip-amber { background:var(--amber-pale); color:var(--amber); }
+.chip-red { background:var(--red-pale); color:var(--red); }
+.chip-gray { background:var(--page); color:var(--text3); border:1px solid var(--line); }
+
+/* catchphrase list */
+.catch-list { display:flex; flex-direction:column; gap:8px; }
+.catch { display:flex; justify-content:space-between; align-items:center; gap:14px; background:var(--page); border-radius:10px; padding:12px 16px; }
+.catch q { font-size:14.5px; font-weight:700; color:var(--text); quotes:none; }
+.catch .why { font-size:12px; color:var(--text3); text-align:right; flex-shrink:0; max-width:40%; }
+
+/* tables */
+.tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.tbl { width:100%; border-collapse:collapse; font-size:13.5px; }
+.tbl th { background:var(--page); color:var(--text3); font-size:12px; font-weight:700; text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.tbl td { padding:11px 14px; border-bottom:1px solid var(--line); color:var(--text2); vertical-align:top; }
+.tbl tr:last-child td { border-bottom:none; }
+.tbl td.k { font-weight:700; color:var(--text); white-space:nowrap; }
+.tbl td.to { background:#FFFBFB; }
+.tbl th.to { color:var(--brand); }
+.tbl .hl { color:var(--brand); font-weight:800; }
+.tbl td.grp { font-weight:800; color:var(--brand-dark); white-space:nowrap; background:var(--page); }
+
+/* book cards */
+.book-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:14px; }
+.book { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+.book-head { padding:16px 18px 12px; border-bottom:1px solid var(--line); }
+.book-head .tag-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+.book-head h4 { font-size:16.5px; font-weight:800; }
+.book-head .asis { font-size:12px; color:var(--text3); margin-top:2px; }
+.book-head .asis s { color:var(--text3); }
+.book-body { padding:14px 18px 16px; flex:1; display:flex; flex-direction:column; gap:12px; }
+.book-body .desc { font-size:13.5px; color:var(--text2); }
+.quote { border-left:3px solid var(--brand-mid); padding:4px 0 4px 12px; }
+.quote p { font-size:13px; color:var(--text); font-weight:600; line-height:1.6; }
+.quote cite { display:block; font-size:11.5px; color:var(--text3); font-style:normal; margin-top:4px; }
+
+/* small number list */
+.num-list { list-style:none; counter-reset:n; display:flex; flex-direction:column; gap:6px; }
+.num-list li { counter-increment:n; position:relative; padding-left:26px; font-size:13.5px; color:var(--text2); }
+.num-list li::before { content:counter(n); position:absolute; left:0; top:2px; width:18px; height:18px; border-radius:50%; background:var(--brand-pale); color:var(--brand); font-size:10.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+
+/* before/after text */
+.ba { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.ba-box { border-radius:10px; padding:14px 16px; border-left:3px solid; font-size:13.5px; line-height:1.85; }
+.ba-box.before { background:var(--page); border-color:var(--text3); color:var(--text2); }
+.ba-box.after { background:var(--brand-pale); border-color:var(--brand); color:var(--text); }
+.ba-label { font-size:10.5px; font-weight:800; margin-bottom:6px; letter-spacing:0.04em; }
+.ba-box.before .ba-label { color:var(--text3); }
+.ba-box.after .ba-label { color:var(--brand); }
+.ba-box mark { background:rgba(228,26,52,0.15); color:var(--brand-dark); font-weight:700; padding:0 2px; border-radius:3px; }
+.ba-box del { color:var(--text3); }
+
+/* flow steps */
+.steps { display:grid; grid-template-columns: repeat(5,1fr); gap:8px; }
+.step { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; position:relative; }
+.step .s-n { font-size:11px; font-weight:800; color:var(--brand); margin-bottom:4px; }
+.step h5 { font-size:13.5px; font-weight:800; margin-bottom:6px; }
+.step p { font-size:12.5px; color:var(--text2); line-height:1.6; }
+
+/* milestones */
+.milestones { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.ms { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:13px; color:var(--text2); }
+.ms b { color:var(--brand); margin-right:6px; }
+.ms.key { background:var(--brand-dark); border-color:var(--brand-dark); color:#fff; }
+.ms.key b { color:#fff; }
+
+/* topic map */
+.area { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.area-head { padding:12px 18px; font-size:15px; font-weight:800; color:#fff; }
+.area.a-green .area-head { background:var(--green); }
+.area.a-pink .area-head { background:var(--pink); }
+.area.a-blue .area-head { background:var(--blue); }
+.area.a-amber .area-head { background:var(--amber); }
+.area-body { padding:6px 18px 12px; }
+.area-row { padding:9px 0; border-bottom:1px dashed var(--line); }
+.area-row:last-child { border-bottom:none; }
+.area-row .lbl { font-size:11.5px; font-weight:700; color:var(--text3); margin-bottom:5px; }
+.topics { display:flex; flex-wrap:wrap; gap:5px; }
+.t { font-size:12.5px; color:var(--text2); background:var(--page); border-radius:6px; padding:2px 8px; }
+.t.x { background:var(--brand-pale); color:var(--brand-dark); font-weight:600; }
+.legend { font-size:12px; color:var(--text3); margin-bottom:12px; }
+.legend .t { margin-right:4px; }
+
+.footer-note { text-align:center; padding:32px 0; font-size:12px; color:var(--text3); }
+
+@media (max-width: 760px) {
+  .grid-3, .grid-4, .book-grid, .ba { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .toc-grid { grid-template-columns: repeat(2,1fr); }
+  .cover-text h1 { font-size:24px; }
+  .catch { flex-direction:column; align-items:flex-start; gap:4px; }
+  .catch .why { text-align:left; max-width:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="spines">
+      <div class="spine s-green"><span>동물과 식물</span></div>
+      <div class="spine s-pink"><span>우리의 몸</span></div>
+      <div class="spine s-blue"><span>생활과 도구</span></div>
+      <div class="spine s-amber"><span>지구와 우주</span></div>
+    </div>
+    <div class="cover-text">
+      <div class="eyebrow">상품 개정 기획안 · RENEWAL</div>
+      <h1>내 친구 과학공룡<br>개정(3판) 기획안</h1>
+      <p class="subtitle">세상을 이해하는 신나는 놀이와 탐구가 가득!</p>
+      <div class="cover-meta-line">
+        <span><b>작성</b> 그레이트북스 창작연구소 개발실</span>
+        <span><b>작성일</b> 2026.10.14</span>
+        <span><b>출시</b> 2026.12.21</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toc">
+  <div class="container">
+    <h2>목차</h2>
+    <div class="toc-grid">
+      <a class="toc-item" href="#s1"><span class="toc-num">1</span>기획 배경</a>
+      <a class="toc-item" href="#s2"><span class="toc-num">2</span>개정 방향</a>
+      <a class="toc-item" href="#s3"><span class="toc-num">3</span>개정 내용</a>
+      <a class="toc-item" href="#s4"><span class="toc-num">4</span>개발 일정</a>
+      <a class="toc-item" href="#s5"><span class="toc-num">5</span>참고 자료</a>
+    </div>
+  </div>
+</div>
+
+<!-- 1. 기획 배경 -->
+<section id="s1">
+  <div class="container">
+    <h2 class="section-title"><span class="num">1.</span> 기획 배경</h2>
+    <p class="section-sub">자사 베스트셀러 '내 친구 과학공룡'의 현재 상황과 과학 전집 시장 동향을 분석해 개정 방향을 수립함.</p>
+
+    <h3 class="sub-title">1-1. 외부 환경: 교육 트렌드 (2022 개정 과학과 교육과정)</h3>
+    <div class="grid-2">
+      <div class="box">
+        <div class="cat">핵심 변화 방향</div>
+        <ul>
+          <li>과목별 구성에서 벗어나 <b>일상 경험 중심의 자연 현상 탐구</b></li>
+          <li><b>저학년 생명 영역 확대</b>: 초등 저학년 중심으로 생명, 건강, 감염병 관련 시의성 있는 주제 비중 증가</li>
+          <li>과학과 사회 연계 강화: <b>실생활의 문제 해결</b> 역량을 키우는 사회 연계 단원 대폭 확대</li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="cat">실험 활동</div>
+        <ul>
+          <li>1~2학년: 슬기로운 생활 및 통합교과 중심의 <b>일상 관찰 및 기초 탐구 활동</b></li>
+          <li>3~4학년: 본격적인 과학 도입, <b>체계적인 관찰 및 측정 활동</b></li>
+          <li>5~6학년: <b>변인 통제, 가설 설정 및 탐구 실험 활동</b>으로 단계별 학습</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">출처: 2022 개정 교육과정 과학과 교육과정</p>
+    <div class="conclusion">
+      <span class="conclusion-mark">시사점</span>
+      <p>실생활 속 문제를 과학과 연계해 해결하는 역량, 체계적인 탐구·실험 역량을 강화하는 추세</p>
+    </div>
+
+    <h3 class="sub-title">1-2. 내외부 환경 분석을 통한 상품 개정 포인트</h3>
+    <div class="principle-list">
+      <div class="principle-item"><span class="n">0</span><p>아이의 눈높이에 맞춘 <b>일상 속 과학 이야기</b></p></div>
+      <div class="principle-item"><span class="n">1</span><p>저연령 눈높이에 맞춘 <b>쉬운 과학 이야기</b></p></div>
+      <div class="principle-item"><span class="n">2</span><p>과학 원리와 개념을 체험하는 <b>풍부한 과학 실험 교구</b></p></div>
+      <div class="principle-item"><span class="n">3</span><p>최신 과학 트렌드에 맞춘 <b>첨단 과학 주제의 확대</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 개정 방향 -->
+<section class="alt" id="s2">
+  <div class="container">
+    <h2 class="section-title"><span class="num">2.</span> 개정 방향</h2>
+    <p class="section-sub">6년간 검증된 과학 이야기를 바탕으로 저연령 신간과 첨단 주제를 보완하고, 실험 교구와 실험 영상으로 판매량을 높임.</p>
+
+    <h3 class="sub-title">2-1. 개정 핵심 방향</h3>
+    <div class="grid-3">
+      <div class="pillar p-green">
+        <h4>저연령 유아 눈높이 신간</h4>
+        <p>일상에서 쉽게 궁금증이 생기는 직관적인 주제 선정, 탐구와 몰입을 유도하는 <b>조작, 팝업 &amp; 플레이</b></p>
+      </div>
+      <div class="pillar p-blue">
+        <h4>최신 변화 반영 첨단 주제</h4>
+        <p><b>디지털 기기, 로봇, 인공 지능, 우주</b> 등 첨단 주제 강화</p>
+      </div>
+      <div class="pillar p-amber">
+        <h4>과학 실험 교구와 실험 영상</h4>
+        <p>눈으로 보고 끝이 아니라, 손으로 만지고 시행착오를 겪으며 내 것으로 만드는 <b>실험 교구</b>와 쉽게 따라 하는 <b>실험 영상</b></p>
+      </div>
+    </div>
+    <div class="conclusion">
+      <span class="conclusion-mark">기반</span>
+      <p>술술 읽히는 과학 이야기: 일상생활 속 친근한 소재로 술술 읽히는 탄탄한 과학 이야기</p>
+    </div>
+
+    <h3 class="sub-title">2-2. 개정 특장점: 캐치프레이즈 후보 (13안)</h3>
+    <div class="catch-list">
+      <div class="catch"><q>이야기 빠져들고 실험으로 완성하는 우리 아이 첫 과학 그림책</q><span class="why">검증된 이야기 + 실험 교구 강화</span></div>
+      <div class="catch"><q>술술 읽히는 과학 이야기와 조물조물 만지는 과학 교구가 한가득</q><span class="why">검증된 이야기 + 실험 교구 강화</span></div>
+      <div class="catch"><q>읽는 과학을 넘어 만지는 과학으로</q><span class="why">검증된 이야기 + 실험 교구 강화</span></div>
+      <div class="catch"><q>내가 좋아하는 모든 것이(게) 과학이야!</q><span class="why">저연령 일상에서 찾은 쉬운 주제</span></div>
+      <div class="catch"><q>과학은 뭘까? 내가 좋아하는 모든 것!</q><span class="why">저연령 일상에서 찾은 쉬운 주제</span></div>
+      <div class="catch"><q>더 쉬워진 과학 그림책, 더 풍성해진 과학 놀이</q><span class="why">저연령 쉬운 주제 + 과학 교구</span></div>
+      <div class="catch"><q>재미있는 과학을 탄탄한 이야기로 엮은</q><span class="why">검증된 이야기</span></div>
+      <div class="catch"><q>혼자 읽어도 과학이 보이는</q><span class="why">검증된 이야기</span></div>
+      <div class="catch"><q>탄탄한 이야기와 놀이로 만나는 과학</q><span class="why">이야기 + 실험 교구 + 다양한 활동</span></div>
+      <div class="catch"><q>'왜?' 궁금할 땐, '아!' 알려 주는</q><span class="why">일상 속 호기심</span></div>
+      <div class="catch"><q>과학이 뭘까? 과학이 궁금할 땐!</q><span class="why">일상 속 호기심</span></div>
+      <div class="catch"><q>꼼지락꼼지락 만지는 손끝 과학 놀이터</q><span class="why">책 읽기 + 교구 만지며 노는 활동</span></div>
+      <div class="catch"><q>딱 아이가 좋아하는 것만 있어! / 딱 내가 좋아하는 거야!</q><span class="why">이야기, 실험 교구, 활동 전체</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 개정 내용 -->
+<section id="s3">
+  <div class="container">
+    <h2 class="section-title"><span class="num">3.</span> 개정 내용</h2>
+    <p class="section-sub">대상 연령을 3세로 낮추고, DIY 키트를 실험 교구로 바꾸며, 실험 영상·이북·구연동화를 새로 더함.</p>
+
+    <h3 class="sub-title">3-1. 전체 구성 (2판 → 3판)</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>구분</th><th>2판 (AS IS)</th><th class="to">3판 개정 (TO BE)</th></tr></thead>
+        <tbody>
+          <tr><td class="k">대상</td><td>4~7세 유아, 초저</td><td class="to"><span class="hl">3</span>~7세 유아, 초저</td></tr>
+          <tr><td class="k">도서</td><td>본책 52권 + 별책 1권</td><td class="to">본책 52권 + 별책 1권 <span class="hl">(팝업, 세이펜)</span></td></tr>
+          <tr><td class="k">과학 실험 교구</td><td>과학실험 키트(DIY) 9종</td><td class="to">과학실험 <span class="hl">교구 7종</span></td></tr>
+          <tr><td class="k">스티커·만들기</td><td>34종 (18장 + 16장)</td><td class="to">22종 (16장 + 6장)</td></tr>
+          <tr><td class="k">실험 영상</td><td>-</td><td class="to"><span class="hl">5편</span> 신규</td></tr>
+          <tr><td class="k">이북</td><td>-</td><td class="to"><span class="hl">52편</span> 신규</td></tr>
+          <tr><td class="k">구연동화</td><td>-</td><td class="to"><span class="hl">53편</span> 신규</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">3-2. 본책: 기존 도서 교체 기준과 신간 주제</h3>
+    <div class="grid-2">
+      <div class="box">
+        <div class="cat">교체 기준 (AS IS)</div>
+        <p style="margin-bottom:10px;">지식 오해, 주제 집중도, 과학 개념 부족, 일러스트 불만족</p>
+        <div class="cat">교체 대상 도서 6종</div>
+        <ol class="num-list">
+          <li>오리야? 너구리야?</li>
+          <li>안녕? 난 사과나무야</li>
+          <li>둑딱둑딱, 배를 만들자</li>
+          <li>도구가 필요해</li>
+          <li>숲속을 걸어요</li>
+          <li>쿠르릉 쾅쾅! 무슨 일일까?</li>
+        </ol>
+      </div>
+      <div class="box">
+        <div class="cat">신간 주제 선정 기준 (TO BE)</div>
+        <p style="font-weight:700; color:var(--text); margin-bottom:4px;">일상 호기심, 직관적으로 이해하는 쉬운 주제</p>
+        <div class="topics" style="margin-bottom:10px;"><span class="t">01 동물의 목욕</span><span class="t">13 나의 똥</span><span class="t">26 물질의 변화</span><span class="t">27 병원 도구</span></div>
+        <p style="font-weight:700; color:var(--text); margin-bottom:4px;">최신 트렌드를 반영한 첨단 주제</p>
+        <div class="topics" style="margin-bottom:10px;"><span class="t">42 디지털 기기와 인공 지능</span><span class="t">42 로봇과 인공 지능</span><span class="t">52 우주 (별책)</span></div>
+        <p style="font-weight:700; color:var(--text); margin-bottom:4px;">같은 주제 (필요 주제)</p>
+        <div class="topics"><span class="t">41 숲</span><span class="t">42 지진과 화산</span></div>
+        <p class="note">※ 표지는 채색 1차 상태의 미완성본. 번호는 원문 표기를 따름.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title">3-3. 신간 주요 도서</h3>
+    <div class="book-grid">
+      <div class="book">
+        <div class="book-head">
+          <div class="tag-row"><span class="chip chip-pink">우리의 몸</span><span class="chip chip-gray">저연령 · 210×220</span></div>
+          <h4>오늘 무슨 똥 쌌어?</h4>
+          <div class="asis">주제: 나의 똥</div>
+        </div>
+        <div class="book-body">
+          <p class="desc">똥을 관찰해 본 적 있나요? 똥은 색깔과 모양이 다 달라요. 먹은 음식과 건강 상태에 따라 어떤 똥이 나오는지 알아봐요. (물똥·진똥·건강한 똥·된똥 비교)</p>
+          <div class="quote"><p>"아이들 모두가 좋아하는 똥에 관한 것이라 좋은 발상이라고 생각합니다. 아주 좋습니다!"</p><cite>최재천 교수</cite></div>
+        </div>
+      </div>
+      <div class="book">
+        <div class="book-head">
+          <div class="tag-row"><span class="chip chip-blue">생활과 도구</span><span class="chip chip-gray">저연령 · 210×220</span></div>
+          <h4>콧물이 주르르르</h4>
+          <div class="asis">주제: 병원 도구</div>
+        </div>
+        <div class="book-body">
+          <p class="desc">감기 때문에 병원에 가 본 적 있나요? 어떤 도구로 어떻게 진찰했는지 떠올리며 읽어 봐요. 어떤 도구를 어떨 때 쓰는지 더 잘 알게 될 거예요.</p>
+          <div class="quote"><p>"아이들에게 낯설고 무서울 수 있는 병원과 병원도구를 친근하게 보여 주는 따뜻한 과학 그림책입니다."</p><cite>고려대학교 구로병원 송대진 교수</cite></div>
+        </div>
+      </div>
+      <div class="book">
+        <div class="book-head">
+          <div class="tag-row"><span class="chip chip-blue">생활과 도구</span><span class="chip chip-gray">첨단 주제</span></div>
+          <h4>안녕? 나는 클로이!</h4>
+          <div class="asis">주제: 로봇과 인공 지능 · 기존 <s>다도와 로봇센터</s></div>
+        </div>
+        <div class="book-body">
+          <p class="desc">아침부터 저녁까지, 지수의 하루 일과를 따라가며 로봇과 더불어 살아가는 미래 사회의 모습을 경험해 봅니다.</p>
+          <div class="quote"><p>"로봇이 우리의 일상에 가까이 다가올 미래를 따뜻하고 희망찬 세상으로 그려낸 책입니다."</p><cite>이의진 교수</cite></div>
+        </div>
+      </div>
+      <div class="book">
+        <div class="book-head">
+          <div class="tag-row"><span class="chip chip-amber">지구와 우주</span><span class="chip chip-gray">화산 팝업</span></div>
+          <h4>땅이 흔들흔들 산이 우르릉</h4>
+          <div class="asis">주제: 지진과 화산 · 기존 <s>쿠르릉 쾅쾅! 무슨 일일까?</s></div>
+        </div>
+        <div class="book-body">
+          <p class="desc">실제로 지진과 화산이 일어나는 곳으로 여행을 떠나요. 주인공이 몸소 체험하며 원리를 알아 가는 과정을 통해 지진과 화산을 생생하게 경험해요.</p>
+          <div class="quote"><p>"자연 현상 중의 대표적인 활동인 지진과 화산에 대하여 아이들이 따라 읽게 만들고, 그러면서 꼭 알아야 할 과학 정보를 제공하는 아주 재미있는 책입니다!"</p><cite>국내 화산학 선구자, 부산대 명예교수 윤성효 교수</cite></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">3-4. 본책: 그림 교체 및 글 수정 (6종)</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>번호</th><th>주제</th><th>AS IS</th><th class="to">TO BE</th></tr></thead>
+        <tbody>
+          <tr><td class="k">09</td><td>사계절 꽃</td><td>봄 여름 가을 겨울, 꽃이 핀다</td><td class="to">봄여름가을겨울, 꽃이 핀다 · 글 수정 (스케치 상태)</td></tr>
+          <tr><td class="k">12</td><td>아기의 탄생</td><td>동생이 생겼어요</td><td class="to">동생이 생겼대요 · 그림 교체 (210×240)</td></tr>
+          <tr><td class="k">22</td><td>피</td><td>앗, 피다!</td><td class="to">앗, 피다! · 그림 교체</td></tr>
+          <tr><td class="k">28</td><td>목욕탕에 숨은 과학</td><td>아빠, 목욕해요</td><td class="to">목욕탕 속 비밀 찾기</td></tr>
+          <tr><td class="k">30</td><td>물질의 상태</td><td>북극곰 찻집에 오세요</td><td class="to">스케치 상태</td></tr>
+          <tr><td class="k">40</td><td>계절</td><td>겨울이 제일 좋아!</td><td class="to">판형 변경 (210×220)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">※ 표지는 스케치, 채색 1차 상태의 미완성본.</p>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="box">
+        <div class="cat">글 수정 사례 · 사계절 꽃 (정확성 강화)</div>
+        <div class="ba" style="grid-template-columns:1fr; gap:8px;">
+          <div class="ba-box before"><div class="ba-label">AS IS</div>깜깜한 밤 달빛 아래,<br>달맞이꽃이 몰래 폈어요.<br>부끄럼쟁이라 그런 건 아니에요.<br>모두가 쿨쿨 자는 동안<br><del>달님 혼자 심심할까 봐</del><br><del>같이 놀아 주려</del> 밤에 피는 거래요.</div>
+          <div class="ba-box after"><div class="ba-label">TO BE</div>깜깜한 밤 달빛 아래,<br>달맞이꽃이 몰래 피었어요.<br>부끄럼쟁이라 그런 건 아니에요.<br>모두가 쿨쿨 자는 동안<br><mark>나비랑 놀아 주려고</mark><br>밤에 피는 거래요.</div>
+        </div>
+        <p class="note">달맞이꽃이 밤에 피는 이유: 시적인 표현을 최대한 유지한 채 오정보를 수정</p>
+        <div class="quote" style="margin-top:10px;"><p>"주제가 정말 좋습니다. 게다가 한 해 동안 꽃이 피는 순서도 거의 틀림없이 배열해 주셔 고맙습니다!"</p><cite>최재천 교수</cite></div>
+      </div>
+      <div class="box">
+        <div class="cat">그림 교체 사례 · 아기의 탄생 (가족 참여 강화)</div>
+        <div class="ba" style="grid-template-columns:1fr; gap:8px;">
+          <div class="ba-box before"><div class="ba-label">AS IS</div>엄마와 아이 중심의 그림</div>
+          <div class="ba-box after"><div class="ba-label">TO BE</div><mark>아빠를 포함한 가족</mark>이 함께 동생을 맞이하는 모습<br>(초음파 검진, 소풍, 집에서 책 읽기 등)</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">3-5. 부가 콘텐츠 개요</h3>
+    <div class="grid-4">
+      <div class="box"><div class="cat">과학 실험 교구</div><p>곤충확대경, 착시 팽이, 몸 앞치마, 자석 우주선, 기본 실험 키트, 비행기, 공중으로 띄우는 공</p></div>
+      <div class="box"><div class="cat">실험 영상</div><p>곤충확대경, 자석 우주선, 꼬물꼬물 실험 키트, 공중으로 띄우는 공</p></div>
+      <div class="box"><div class="cat">팝업 만들기</div><p>융합 활동(과학·미술·언어), 지구의(포함), 그림자 극장(수업용)</p></div>
+      <div class="box"><div class="cat">디지털 콘텐츠</div><p>E-book 52편<br>오디오북 53편</p></div>
+    </div>
+    <div class="conclusion">
+      <span class="conclusion-mark">목표</span>
+      <p>놀이처럼 자연스럽게 과학 원리를 체화</p>
+    </div>
+
+    <h3 class="sub-title">3-6. 과학 실험 교구: 꼬마 과학자의 똑똑 실험실</h3>
+    <div class="ba">
+      <div class="ba-box before"><div class="ba-label">AS IS · DIY 키트 9종</div>컵, 페트병, 풍선, 도로 매트 등 집에서 만들어 쓰는 DIY 재료</div>
+      <div class="ba-box after"><div class="ba-label">TO BE · 실험 교구 7종</div>몸 앞치마(장기 모형), 착시 팽이, 곤충확대경, 자석 우주선, 풍선, 비행기 등 완성형 교구</div>
+    </div>
+
+    <h3 class="sub-title">3-7. 실험 영상 구성</h3>
+    <div class="steps">
+      <div class="step"><div class="s-n">STEP 1</div><h5>본책 읽기</h5><p>예: 『물을 찾아봐!』</p></div>
+      <div class="step"><div class="s-n">STEP 2</div><h5>호기심 질문</h5><p>"머리카락에 있던 물이 사라졌네. 어디로 갔을까?"</p></div>
+      <div class="step"><div class="s-n">STEP 3</div><h5>실험</h5><p>환경 변인(햇빛과 그늘, 온도 차이), 시행착오</p></div>
+      <div class="step"><div class="s-n">STEP 4</div><h5>원리 발견</h5><p>햇빛, 바람에 따라 물이 증발하는 양이 달라진다!</p></div>
+      <div class="step"><div class="s-n">STEP 5</div><h5>일상 속 과학</h5><p>빨래 말리기(그늘 vs 햇빛), 머리 말리기(선풍기 vs 드라이어)</p></div>
+    </div>
+    <p class="note">본책을 읽고 생긴 호기심을 실험으로 알아보고 일상으로 확장하도록 영상을 설계함.</p>
+
+    <h3 class="sub-title">3-8. 팝업 만들기 (종이 공작)</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>구분</th><th>AS IS</th><th class="to">TO BE</th></tr></thead>
+        <tbody>
+          <tr><td class="k">종이 공작</td><td>북아트 종이 공작 15종</td><td class="to">팝업아트 종이 공작 1종(6장): 3면 상하 입체 지구의, 실을 끼우면 모빌로 활용 가능</td></tr>
+          <tr><td class="k">스티커</td><td>28종</td><td class="to">16종</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 개발 일정 -->
+<section class="alt" id="s4">
+  <div class="container">
+    <h2 class="section-title"><span class="num">4.</span> 개발 일정</h2>
+    <p class="section-sub">2026년 10월 이후 개발 일정. 12월 2일 교육 시작, 12월 21일 출시.</p>
+
+    <div class="milestones">
+      <div class="ms"><b>10/16</b>마케팅 USP 입수</div>
+      <div class="ms"><b>10/22</b>견본 디자인 발주</div>
+      <div class="ms"><b>10/23</b>6p 전단 디자인 발주</div>
+      <div class="ms"><b>11/4</b>견본 인쇄 송고</div>
+      <div class="ms"><b>11/13</b>6p 전단 인쇄 송고</div>
+      <div class="ms"><b>11/28~</b>견본·전단 배분</div>
+      <div class="ms"><b>12/2</b>교육 시작</div>
+      <div class="ms key"><b>12/21</b>출시</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>구분</th><th>항목</th><th>세부 일정</th></tr></thead>
+        <tbody>
+          <tr><td class="grp" rowspan="3">도서류</td><td class="k">구간 38권</td><td>10월 1주 완료 → 10/15 표지 인쇄 송고 → 12/2 교육 시작 → <span class="hl">12/21 출시</span></td></tr>
+          <tr><td class="k">신간 + 그림 수정 14권</td><td>10/30 인쇄 송고 (10월 4주)</td></tr>
+          <tr><td class="k">별책 1권</td><td>10/19 인쇄 송고 (10월 3주)</td></tr>
+          <tr><td class="grp" rowspan="5">부가 콘텐츠</td><td class="k">교구</td><td>10월 3~4주 사출 샘플 입고 → 11/6 중국 동관 교구 입고 → 11월 4주 국내 입고</td></tr>
+          <tr><td class="k">팝업 만들기</td><td>10월 3주 칼선 의뢰 → 11/6 인쇄 송고</td></tr>
+          <tr><td class="k">실험 영상</td><td>12/3 영상 완료 (12월 1주)</td></tr>
+          <tr><td class="k">이북 52권</td><td>11/30 이북 완료 (11월 4주)</td></tr>
+          <tr><td class="k">구연동화 53권</td><td>11월 3주 완료</td></tr>
+          <tr><td class="grp" rowspan="4">홍보물</td><td class="k">견본<br><span style="font-weight:500; color:var(--text3); font-size:12px;">오리꼬미 10/30 · 일반 11/4</span></td><td>10/16 마케팅팀 USP → 10/22 견본 원고 전달 → 10월 4주 디자인·편집 → 11/6 견본 송고</td></tr>
+          <tr><td class="k">6p 전단<br><span style="font-weight:500; color:var(--text3); font-size:12px;">WD 7일</span></td><td>10/23 원고 완료 → 10월 4주~11월 1주 디자인·편집 → 11/13 인쇄 송고 → 11/18 코엑스 유교전 지원 250부 전달</td></tr>
+          <tr><td class="k">기타 홍보물</td><td>11월 1주 4p 제품소개서·8p 전체품 전단 원고 전달 → 11월 2주 디자인·편집 → 11/18 송고</td></tr>
+          <tr><td class="k">아웃박스</td><td>11월 2주 박스 인쇄 송고</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 참고 자료 -->
+<section id="s5">
+  <div class="container">
+    <h2 class="section-title"><span class="num">5.</span> 참고 자료</h2>
+    <p class="section-sub">과학 주제 구성도, 학년별 교육과정 실험, 전문 감수단, 시장 포지셔닝, 타사 사례.</p>
+
+    <h3 class="sub-title">5-1. 개정 과학공룡 과학 주제 구성도</h3>
+    <p class="legend"><span class="t x">강조</span> 과학 실험 교구·실험 영상·팝업 만들기와 연계된 주제</p>
+    <div class="grid-2">
+      <div class="area a-green">
+        <div class="area-head">동물과 식물</div>
+        <div class="area-body">
+          <div class="area-row"><div class="lbl">동물의 특징과 생존</div><div class="topics"><span class="t">동물의 생김새</span><span class="t">동물의 목욕</span><span class="t">동물의 똥</span><span class="t">동물의 방어</span><span class="t">바다 동물</span><span class="t">새의 특징</span><span class="t x">곤충의 특징 · 곤충확대경, 영상</span></div></div>
+          <div class="area-row"><div class="lbl">동물의 성장</div><div class="topics"><span class="t">곤충의 한살이</span></div></div>
+          <div class="area-row"><div class="lbl">서식지와 생태계</div><div class="topics"><span class="t">생태계</span></div></div>
+          <div class="area-row"><div class="lbl">식물의 특징과 순환</div><div class="topics"><span class="t">사계절 꽃</span><span class="t">식물의 번식</span></div></div>
+        </div>
+      </div>
+      <div class="area a-pink">
+        <div class="area-head">우리의 몸</div>
+        <div class="area-body">
+          <div class="area-row"><div class="lbl">감각과 겉모습</div><div class="topics"><span class="t x">감각 · 착시 팽이</span><span class="t">팔과 털</span><span class="t">이</span></div></div>
+          <div class="area-row"><div class="lbl">몸속 원리</div><div class="topics"><span class="t">뇌</span><span class="t x">소화 과정 · 몸 앞치마</span><span class="t">영양</span><span class="t">피와 심장</span><span class="t">호흡</span><span class="t x">뼈 · 몸 앞치마</span></div></div>
+          <div class="area-row"><div class="lbl">건강과 안전</div><div class="topics"><span class="t">응급처치</span><span class="t">면역</span></div></div>
+          <div class="area-row"><div class="lbl">성장과 순환</div><div class="topics"><span class="t">아기의 탄생</span><span class="t">똥(배설)</span><span class="t">잠</span></div></div>
+        </div>
+      </div>
+      <div class="area a-blue">
+        <div class="area-head">생활과 도구</div>
+        <div class="area-body">
+          <div class="area-row"><div class="lbl">물질의 변화</div><div class="topics"><span class="t">물질의 변화</span><span class="t">여러 가지 용질</span><span class="t">목욕탕 속 과학</span><span class="t">물질의 상태</span></div></div>
+          <div class="area-row"><div class="lbl">운동과 에너지</div><div class="topics"><span class="t">힘과 에너지</span><span class="t x">자석 · 자석 우주선, 영상</span></div></div>
+          <div class="area-row"><div class="lbl">빛과 소리</div><div class="topics"><span class="t">소리</span><span class="t">빛과 그림자</span><span class="t x">병원 도구 · 병원 도구 세트</span></div></div>
+          <div class="area-row"><div class="lbl">도구와 기술</div><div class="topics"><span class="t">전기</span><span class="t">자동차</span><span class="t x">비행기 · 비행기</span><span class="t">디지털 기기와 인공 지능</span><span class="t">로봇과 인공 지능</span></div></div>
+        </div>
+      </div>
+      <div class="area a-amber">
+        <div class="area-head">지구와 우주</div>
+        <div class="area-body">
+          <div class="area-row"><div class="lbl">자연과 질서</div><div class="topics"><span class="t">계절</span><span class="t">날씨</span><span class="t">숲</span></div></div>
+          <div class="area-row"><div class="lbl">지구의 구조와 구성 요소</div><div class="topics"><span class="t x">공기 · 띄우는 공, 영상</span><span class="t">물</span><span class="t x">불 · 기초 실험</span><span class="t x">지구의 특징 · 팝업 지구의</span><span class="t">지진과 화산</span></div></div>
+          <div class="area-row"><div class="lbl">태양계와 우주</div><div class="topics"><span class="t">낮과 밤</span><span class="t">달</span><span class="t">태양계</span><span class="t">우주 (별책)</span></div></div>
+          <div class="area-row"><div class="lbl">지구의 과거와 미래</div><div class="topics"><span class="t">환경보호</span><span class="t">멸종동물</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">5-2. 2022 개정 교육과정: 학년별 실험 구성</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>학년</th><th>핵심 주제</th><th>주요 관찰 활동 및 실험</th></tr></thead>
+        <tbody>
+          <tr><td class="k">1</td><td>계절의 변화와 주변 관찰, 가을과 겨울의 특징</td><td>학교 주변 봄 풍경 관찰, 봄꽃과 새싹 스케치, 봄 동식물 찾기, 가을 단풍잎 관찰·분류, 낙엽과 열매로 작품 만들기, 겨울철 날씨 변화 관찰</td></tr>
+          <tr><td class="k">2</td><td>동식물과 우리 생활, 물질과 도구의 탐색</td><td>강낭콩 씨앗 심고 성장 관찰, 집 주변 동물(곤충) 관찰 일기, 물체의 성질(단단함·무게·색깔) 비교, 자석에 붙는 물건 분류</td></tr>
+          <tr><td class="k">3</td><td>물체의 성질, 동물의 생활, 자석, 지구 표면, 소리의 성질</td><td>고체·액체·기체 구별, 자석의 인력·척력 실험, 배추흰나비 한살이 관찰, 흙 입자 크기 비교, 종이컵 전화기 만들기</td></tr>
+          <tr><td class="k">4</td><td>지층과 화석, 식물의 한살이, 물의 상태 변화, 그림자와 거울</td><td>퇴적암 모형 만들기, 지층 관찰, 씨앗이 싹 트는 조건(물·온도·햇빛) 탐구, 얼음이 녹을 때 부피·무게 변화 측정, 거울 빛 반사 실험</td></tr>
+          <tr><td class="k">5</td><td>온도와 열, 용해와 용액, 날씨, 태양계와 별, 다면체와 생물</td><td>열전도 실험, 용질별 용해도 측정과 백반 결정 키우기, 태양계 행성 크기·거리 모델 만들기, 간이 정수기로 혼합물 분리</td></tr>
+          <tr><td class="k">6</td><td>전기의 이용, 지구와 달의 운동, 산과 염기, 연소와 소화</td><td>직렬·병렬 회로 구성과 전류 측정, 달 모형으로 위상 변화 관찰, 지시약으로 산성·염기성 분류, 연소 조건과 소화기 원리 실험</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="conclusion">
+      <span class="conclusion-mark">시사점</span>
+      <p>실생활 속 문제를 과학과 연결해 해결하는 역량, 발달 단계에 맞춘 체계적인 탐구 역량 강화 추세</p>
+    </div>
+
+    <h3 class="sub-title">5-3. 전문 감수단</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>신간</th><th>감수자</th><th>참고</th></tr></thead>
+        <tbody>
+          <tr><td>디지털 기기와 인공 지능, 로봇과 인공 지능</td><td class="k">카이스트 컴퓨팅학과<br>이의진 교수</td><td><a href="https://www.yonhapnewstv.co.kr/news/AKR20251021162510zSe" target="_blank" rel="noopener">가정 내 IoT 센서 데이터로 개인의 정신건강 상태를 정밀 추적</a></td></tr>
+          <tr><td>물질의 변화, 물질의 상태, 목욕탕 속 과학</td><td class="k">카이스트 생명화학공학과<br>이진우 교수</td><td><a href="https://www.heraldk.com/article/2026071220003467652" target="_blank" rel="noopener">"값비싼 백금 완벽 대체" KAIST, 1나노 촉매로 그린수소 생산</a></td></tr>
+          <tr><td>우주와 우주 탐사 (별책)</td><td class="k">항공우주연구원<br>배종희 박사</td><td><a href="https://www.hani.co.kr/arti/society/women/1055933.html" target="_blank" rel="noopener">우주 데뷔 성공한 '다누리' 여성 과학자</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">5-4. 시장 리더십 강화 및 고객 효익</h3>
+    <div class="box">
+      <div class="cat">1위 The Standard</div>
+      <p style="font-size:15px; font-weight:800; color:var(--text); margin-bottom:6px;">시장의 기준이 되는 유아 과학 전집!</p>
+      <ul>
+        <li>탄탄한 스토리와 체험형 과학 교구의 결합으로 유아기 과학적 사고 토대 완성</li>
+        <li>(대안) 탄탄한 스토리와 체험형 과학 교구의 결합으로 유아기 공부머리 토대 완성</li>
+      </ul>
+    </div>
+
+    <h3 class="sub-title">5-5. 타사 사례</h3>
+    <div class="grid-2">
+      <div class="box">
+        <div class="cat">과학 교구 구성 · &lt;사이언스 메이커&gt;</div>
+        <p>과학 교구 31종, 소비자가 170,000원. 주사기, 자석, 자동차, 돋보기, 저울 등으로 구성.</p>
+      </div>
+      <div class="box">
+        <div class="cat">캐치프레이즈 · 타사 전집</div>
+        <ul>
+          <li><b>한걸음 먼저 과학탐구</b>: "초등 입학 전 꼭 읽어야 하는 유아 과학 그림책"</li>
+          <li><b>초롱초롱 탐구놀이</b>: "쏙쏙 자라나는 아이의 호기심과 탐구력, 어떻게 도와주면 좋을까요?"</li>
+          <li><b>똑똑 과학단추</b>: "아이가 세상에 대한 질문이 많아진다면?"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">그레이트북스 창작연구소 개발실 · 2026.10.14</div>
+
+</body>
+</html>
